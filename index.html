@@ -2,395 +2,393 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#123c30">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>EggMarket</title>
+
+<link rel="stylesheet"
+href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#f1f5f2;color:#18352b;font-family:Tahoma,Arial}
-header{background:#123c30;color:white;padding:25px 18px;border-radius:0 0 25px 25px}
-header h1{margin:0 0 8px}
-header p{font-size:13px;color:#c9e4d5}
-.container{padding:15px;max-width:650px;margin:auto}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.card,.stat{background:white;padding:16px;border-radius:15px;margin-bottom:14px;box-shadow:0 3px 12px #0000000b}
-.stat strong{display:block;font-size:23px;color:#16804d}
-.stat span{font-size:12px;color:#777}
-input,select,textarea{width:100%;padding:13px;border:1px solid #d8e2dc;border-radius:10px;margin:7px 0 12px;font-family:inherit;font-size:14px}
-textarea{min-height:90px}
-button{border:0;border-radius:10px;padding:13px;font-family:inherit;cursor:pointer}
-.primary{background:#16804d;color:white;width:100%}
-.secondary{background:#e5f3e9;color:#176b40}
-.danger{background:#ffe9e9;color:#b52d2d}
-.hidden{display:none}
-.note{font-size:12px;color:#777;line-height:2}
-.item{border:1px solid #e5ece7;padding:12px;border-radius:12px;margin:10px 0;background:white}
-.item small{display:block;color:#777;margin-top:7px;line-height:2}
-nav{position:sticky;bottom:0;background:white;display:flex;justify-content:space-around;padding:10px 2px;box-shadow:0 -3px 15px #00000012}
-nav button{background:white;color:#16804d;font-size:11px;padding:10px 5px}
+body{
+ margin:0;
+ font-family:Tahoma,Arial,sans-serif;
+ background:#f3f6f4;
+ color:#24352b;
+}
+header{
+ background:#176b45;
+ color:white;
+ padding:18px;
+ text-align:center;
+}
+header h2{margin:0 0 7px}
+nav{
+ display:flex;
+ background:white;
+ position:sticky;
+ top:0;
+ z-index:1000;
+ box-shadow:0 2px 6px #0001;
+}
+nav button{
+ flex:1;
+ padding:14px 5px;
+ border:0;
+ background:white;
+ color:#176b45;
+ font-weight:bold;
+ font-size:13px;
+}
+nav button.active{
+ background:#dff2e7;
+ border-bottom:3px solid #176b45;
+}
+.page{display:none;padding:14px}
+.page.active{display:block}
+.card{
+ background:white;
+ padding:15px;
+ border-radius:13px;
+ margin-bottom:13px;
+ box-shadow:0 2px 8px #0000000c;
+}
+h3{margin-top:0;color:#176b45}
+label{
+ display:block;
+ margin:12px 0 6px;
+ font-size:13px;
+}
+input,select{
+ width:100%;
+ padding:12px;
+ border:1px solid #d5ded8;
+ border-radius:8px;
+ font-size:14px;
+ background:white;
+}
+button.action{
+ width:100%;
+ border:0;
+ padding:13px;
+ border-radius:9px;
+ background:#176b45;
+ color:white;
+ font-size:15px;
+ font-weight:bold;
+ margin-top:12px;
+}
+button.secondary{background:#527565}
+button:disabled{opacity:.5}
+#map{
+ height:360px;
+ border-radius:12px;
+ z-index:1;
+}
+.result{
+ border:1px solid #e1e9e3;
+ padding:12px;
+ border-radius:10px;
+ margin-top:10px;
+ background:#fff;
+}
+.result strong{color:#176b45}
+.small{
+ color:#68776e;
+ font-size:12px;
+ line-height:1.9;
+}
+.phone{
+ direction:ltr;
+ display:inline-block;
+ font-weight:bold;
+ color:#176b45;
+}
+.badge{
+ display:inline-block;
+ padding:4px 8px;
+ border-radius:6px;
+ background:#e5f4e9;
+ color:#176b45;
+ font-size:11px;
+ margin:3px;
+}
+.danger{background:#a83232}
+#status{
+ padding:10px;
+ background:#fff8df;
+ border-radius:8px;
+ margin-top:10px;
+ font-size:13px;
+ line-height:1.8;
+}
+.row{
+ display:flex;
+ gap:8px;
+}
+.row>*{flex:1}
 </style>
 </head>
 
 <body>
 
 <header>
-<h1>🥚 EggMarket</h1>
-<p>سامانه هوشمند مدیریت و بازاریابی تخم مرغ</p>
+<h2>🥚 EggMarket</h2>
+<div>سامانه جستجوی فروشگاه‌ها و مدیریت مشتریان</div>
 </header>
 
-<div class="container">
+<nav>
+<button class="active" onclick="showPage('mapPage',this)">🗺 نقشه و جستجو</button>
+<button onclick="showPage('customersPage',this)">👥 مشتریان</button>
+<button onclick="showPage('smsPage',this)">✉️ پیامک</button>
+</nav>
 
-<div class="stats">
-<div class="stat"><strong id="total">۰</strong><span>تعداد مشتریان</span></div>
-<div class="stat"><strong id="areas">۰</strong><span>مناطق فعال</span></div>
-</div>
+<section id="mapPage" class="page active">
 
-<section id="home">
 <div class="card">
-<h3>👋 خوش آمدید</h3>
-<p>به سامانه مدیریت پخش تخم مرغ خوش آمدید.</p>
-<p class="note">از قسمت جستجوی فروشگاه‌ها برای پیدا کردن کسب‌وکارهای محدوده فعالیت خود استفاده کنید.</p>
+<h3>جستجوی فروشگاه روی نقشه</h3>
+
+<div class="small">
+روی نقشه زوم کن و نقطه موردنظرت را انتخاب کن.
+سپس شعاع جستجو و نوع فروشگاه را مشخص کن.
 </div>
-</section>
-
-<section id="searchPage" class="hidden">
-<div class="card">
-<h3>🔎 جستجوی فروشگاه‌ها</h3>
-
-<label>منطقه موردنظر</label>
-<select id="searchArea">
-<option value="Fardis, Alborz, Iran">فردیس</option>
-<option value="Shahrak Sepah, Fardis, Iran">شهرک سپاه</option>
-<option value="Shahrak Naz, Fardis, Iran">شهرک ناز</option>
-<option value="Andisheh Phase 1, Iran">اندیشه فاز ۱</option>
-<option value="Andisheh Phase 2, Iran">اندیشه فاز ۲</option>
-<option value="Andisheh Phase 3, Iran">اندیشه فاز ۳</option>
-<option value="Andisheh Phase 4, Iran">اندیشه فاز ۴</option>
-<option value="Andisheh Phase 5, Iran">اندیشه فاز ۵</option>
-</select>
 
 <label>نوع فروشگاه</label>
-<select id="shopType">
+<select id="category">
+<option value="all">همه فروشگاه‌ها</option>
 <option value="supermarket">سوپرمارکت</option>
 <option value="convenience">فروشگاه مواد غذایی</option>
 <option value="dairy">لبنیاتی</option>
-<option value="greengrocer">خواربارفروشی و میوه‌فروشی</option>
-<option value="all">همه فروشگاه‌ها</option>
+<option value="greengrocer">میوه‌فروشی</option>
+<option value="bakery">نانوایی</option>
+<option value="butcher">قصابی</option>
 </select>
 
-<button class="primary" onclick="findShops()">🔎 شروع جستجو</button>
+<label>شعاع جستجو</label>
+<select id="radius">
+<option value="500">۵۰۰ متر</option>
+<option value="1000" selected>۱ کیلومتر</option>
+<option value="2000">۲ کیلومتر</option>
+<option value="3000">۳ کیلومتر</option>
+<option value="5000">۵ کیلومتر</option>
+</select>
 
-<p id="searchStatus" class="note">برای جستجو دکمه بالا را بزنید.</p>
-<div id="shopResults"></div>
+<div id="map"></div>
+
+<div class="small" id="coordinates">
+نقطه انتخاب‌شده: تهران و کرج
 </div>
-</section>
 
-<section id="add" class="hidden">
+<button class="action" onclick="searchShops()">
+🔎 جستجوی فروشگاه‌های این محدوده
+</button>
+
+<button class="action secondary" onclick="myLocation()">
+📍 رفتن به موقعیت فعلی من
+</button>
+
+<div id="status">
+برای شروع، نقطه‌ای روی نقشه انتخاب کن.
+</div>
+</div>
+
 <div class="card">
-<h3>➕ ثبت مشتری</h3>
-
-<input id="name" placeholder="نام فروشگاه">
-<input id="phone" type="tel" placeholder="شماره موبایل یا تلفن">
-
-<select id="area">
-<option>فردیس</option>
-<option>شهرک سپاه</option>
-<option>شهرک ناز</option>
-<option>اندیشه فاز ۱</option>
-<option>اندیشه فاز ۲</option>
-<option>اندیشه فاز ۳</option>
-<option>اندیشه فاز ۴</option>
-<option>اندیشه فاز ۵</option>
-</select>
-
-<label><input id="consent" type="checkbox" style="width:auto"> رضایت دریافت پیامک تبلیغاتی دارد</label>
-
-<button class="primary" onclick="addCustomer()">ثبت مشتری</button>
+<h3>نتایج جستجو</h3>
+<div class="small" id="count">هنوز جستجویی انجام نشده است.</div>
+<div id="results"></div>
 </div>
+
 </section>
 
-<section id="list" class="hidden">
+<section id="customersPage" class="page">
+
 <div class="card">
-<h3>👥 فهرست مشتریان</h3>
-<input id="search" placeholder="جستجوی مشتری..." oninput="showCustomers()">
-<select id="filter" onchange="showCustomers()">
-<option value="">همه مناطق</option>
-<option>فردیس</option>
-<option>شهرک سپاه</option>
-<option>شهرک ناز</option>
-<option>اندیشه فاز ۱</option>
-<option>اندیشه فاز ۲</option>
-<option>اندیشه فاز ۳</option>
-<option>اندیشه فاز ۴</option>
-<option>اندیشه فاز ۵</option>
-</select>
-<div id="customers"></div>
-<button class="secondary" style="width:100%" onclick="exportCSV()">دانلود فهرست مشتریان</button>
-</div>
-</section>
+<h3>ثبت مشتری</h3>
 
-<section id="sms" class="hidden">
+<label>نام فروشگاه</label>
+<input id="customerName" placeholder="نام فروشگاه">
+
+<label>شماره تماس</label>
+<input id="customerPhone" placeholder="شماره موبایل یا تلفن">
+
+<label>منطقه</label>
+<input id="customerArea" placeholder="مثلاً فردیس">
+
+<label>
+<input type="checkbox" id="customerConsent" style="width:auto">
+رضایت دریافت پیامک تبلیغاتی ثبت شده است
+</label>
+
+<button class="action" onclick="addCustomer()">ثبت مشتری</button>
+</div>
+
 <div class="card">
-<h3>📩 پیامک تبلیغاتی</h3>
-<select id="smsArea">
-<option value="">همه مناطق</option>
-<option>فردیس</option>
-<option>شهرک سپاه</option>
-<option>شهرک ناز</option>
-<option>اندیشه فاز ۱</option>
-<option>اندیشه فاز ۲</option>
-<option>اندیشه فاز ۳</option>
-<option>اندیشه فاز ۴</option>
-<option>اندیشه فاز ۵</option>
-</select>
-
-<textarea id="message" placeholder="متن پیامک را بنویسید"></textarea>
-<p>مشتریان دارای رضایت: <strong id="smsCount">۰</strong></p>
-<button class="primary" onclick="copySMS()">کپی متن پیامک</button>
-<p class="note">ارسال واقعی پیامک نیازمند اتصال به پنل پیامکی است.</p>
+<h3>فهرست مشتریان</h3>
+<div id="customerList"></div>
 </div>
+
 </section>
 
+<section id="smsPage" class="page">
+
+<div class="card">
+<h3>آماده‌سازی پیامک تبلیغاتی</h3>
+
+<label>متن پیامک</label>
+<textarea id="smsText"
+style="width:100%;height:130px;padding:12px;border:1px solid #d5ded8;border-radius:8px"
+placeholder="متن پیام تبلیغاتی خود را بنویسید"></textarea>
+
+<div id="eligibleCount" class="small"></div>
+
+<button class="action" onclick="prepareSMS()">
+آماده‌سازی پیامک
+</button>
+
+<div class="small">
+ارسال پیامک انبوه به پنل پیامکی و اتصال جداگانه نیاز دارد.
+شماره‌های عمومی به‌تنهایی به معنی رضایت دریافت تبلیغات نیستند.
+</div>
 </div>
 
-<nav>
-<button onclick="showPage('home')">🏠 خانه</button>
-<button onclick="showPage('searchPage')">🔎 جستجو</button>
-<button onclick="showPage('add')">➕ ثبت مشتری</button>
-<button onclick="showPage('list')">👥 مشتریان</button>
-<button onclick="showPage('sms')">📩 پیامک</button>
-</nav>
+</section>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
 <script>
 
-let data=JSON.parse(localStorage.getItem('eggCustomers')||'[]');
+// ---------------- نقشه ----------------
 
-const $=id=>document.getElementById(id);
+let center = [35.75, 51.25];
 
-function save(){
-localStorage.setItem('eggCustomers',JSON.stringify(data));
-updateStats();
+const map = L.map('map').setView(center, 10);
+
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{
+ maxZoom:19,
+ attribution:'© OpenStreetMap'
+}).addTo(map);
+
+let marker = L.marker(center,{draggable:true}).addTo(map);
+let circle = L.circle(center,{
+ radius:1000,
+ color:'#176b45',
+ fillOpacity:0.08
+}).addTo(map);
+
+function updateCenter(lat,lng){
+ center=[lat,lng];
+ marker.setLatLng(center);
+ circle.setLatLng(center);
+ circle.setRadius(Number(document.getElementById('radius').value));
+ document.getElementById('coordinates').innerText=
+ 'نقطه انتخاب‌شده: '+lat.toFixed(5)+' , '+lng.toFixed(5);
 }
 
-function updateStats(){
-$('total').innerText=data.length;
-$('areas').innerText=new Set(data.map(x=>x.area)).size;
-$('smsCount').innerText=data.filter(x=>x.consent&&(!$('smsArea').value||x.area===$('smsArea').value)).length;
-}
-
-function showPage(page){
-['home','searchPage','add','list','sms'].forEach(id=>{
-$(id).classList.toggle('hidden',id!==page);
-});
-if(page==='list')showCustomers();
-updateStats();
-window.scrollTo(0,0);
-}
-
-function addCustomer(){
-let name=$('name').value.trim();
-let phone=$('phone').value.trim();
-if(!name||!phone){
-alert('نام و شماره تماس را وارد کنید');
-return;
-}
-if(data.some(x=>x.phone===phone)){
-alert('این شماره قبلاً ثبت شده است');
-return;
-}
-data.push({
-name,phone,area:$('area').value,
-consent:$('consent').checked
-});
-save();
-$('name').value='';
-$('phone').value='';
-$('consent').checked=false;
-alert('مشتری با موفقیت ثبت شد');
-showPage('list');
-}
-
-function showCustomers(){
-let search=$('search').value.toLowerCase();
-let filter=$('filter').value;
-let box=$('customers');
-box.innerHTML='';
-
-data.filter(x=>
-(x.name.toLowerCase().includes(search)||x.phone.includes(search))&&
-(!filter||x.area===filter)
-).forEach(x=>{
-let div=document.createElement('div');
-div.className='item';
-let title=document.createElement('b');
-title.textContent=x.name;
-let details=document.createElement('small');
-details.textContent=x.phone+' | '+x.area+' | رضایت پیامک: '+(x.consent?'دارد':'ندارد');
-let del=document.createElement('button');
-del.className='danger';
-del.textContent='حذف';
-del.onclick=()=>{
-if(confirm('حذف شود؟')){
-data=data.filter(y=>y.phone!==x.phone);
-save();
-showCustomers();
-}
-};
-div.append(title,details,del);
-box.appendChild(div);
-});
-}
-
-function copySMS(){
-let area=$('smsArea').value;
-let count=data.filter(x=>x.consent&&(!area||x.area===area)).length;
-if(!count){alert('مشتری دارای رضایت پیدا نشد');return}
-let message=$('message').value;
-if(!message.trim()){alert('متن پیامک را بنویسید');return}
-if(navigator.clipboard){
-navigator.clipboard.writeText(message).then(()=>alert('متن پیامک کپی شد')).catch(()=>alert('کپی انجام نشد'));
-}
-}
-
-function exportCSV(){
-let rows=[['نام','شماره','منطقه','رضایت پیامک']];
-data.forEach(x=>rows.push([x.name,x.phone,x.area,x.consent?'بله':'خیر']));
-let csv='\uFEFF'+rows.map(r=>r.join(',')).join('\n');
-let blob=new Blob([csv],{type:'text/csv;charset=utf-8'});
-let url=URL.createObjectURL(blob);
-let a=document.createElement('a');
-a.href=url;
-a.download='EggMarket.csv';
-a.click();
-URL.revokeObjectURL(url);
-}
-
-async function findShops(){
-
-let status=$('searchStatus');
-let results=$('shopResults');
-
-results.innerHTML='';
-status.textContent='در حال جستجوی منطقه...';
-
-try{
-
-let area=$('searchArea').value;
-
-let geoURL='https://nominatim.openstreetmap.org/search?format=json&limit=1&q='+encodeURIComponent(area);
-
-let geoResponse=await fetch(geoURL,{
-headers:{'Accept-Language':'fa'}
+map.on('click',function(e){
+ updateCenter(e.latlng.lat,e.latlng.lng);
 });
 
-let geo=await geoResponse.json();
-
-if(!geo.length){
-throw new Error('محدوده موردنظر در نقشه پیدا نشد');
-}
-
-let lat=Number(geo[0].lat);
-let lon=Number(geo[0].lon);
-
-let type=$('shopType').value;
-
-let tags=type==='all'
-?['supermarket','convenience','dairy','greengrocer']
-:[type];
-
-let clauses=tags.map(tag=>
-`node(around:4000,${lat},${lon})["shop"="${tag}"];way(around:4000,${lat},${lon})["shop"="${tag}"];`
-).join('');
-
-let query=`[out:json][timeout:35];(${clauses});out center tags;`;
-
-status.textContent='در حال دریافت اطلاعات فروشگاه‌ها...';
-
-let response=await fetch('https://overpass-api.de/api/interpreter',{
-method:'POST',
-body:query
+marker.on('dragend',function(e){
+ const p=e.target.getLatLng();
+ updateCenter(p.lat,p.lng);
 });
 
-if(!response.ok)throw new Error('سرویس نقشه فعلاً پاسخ نمی‌دهد');
-
-let result=await response.json();
-
-let shops=result.elements||[];
-
-if(!shops.length){
-status.textContent='فروشگاهی در اطلاعات نقشه این محدوده پیدا نشد.';
-return;
-}
-
-let unique=new Set();
-
-shops=shops.filter(shop=>{
-let t=shop.tags||{};
-let name=t.name||t['name:fa'];
-let key=name||shop.id;
-if(unique.has(key))return false;
-unique.add(key);
-return true;
+document.getElementById('radius').addEventListener('change',function(){
+ circle.setRadius(Number(this.value));
 });
 
-status.textContent='تعداد فروشگاه‌های پیدا شده: '+shops.length;
+// ---------------- موقعیت فعلی ----------------
 
-shops.forEach(shop=>{
+function myLocation(){
+ if(!navigator.geolocation){
+  alert('مرورگر شما موقعیت مکانی را پشتیبانی نمی‌کند.');
+  return;
+ }
 
-let t=shop.tags||{};
-let name=t['name:fa']||t.name||'فروشگاه بدون نام';
-let phone=t.phone||t['contact:phone']||'ثبت نشده';
-let address=t['addr:street']||'آدرس دقیق ثبت نشده';
+ document.getElementById('status').innerText='در حال دریافت موقعیت مکانی...';
 
-let div=document.createElement('div');
-div.className='item';
-
-let title=document.createElement('b');
-title.textContent='🏪 '+name;
-
-let details=document.createElement('small');
-details.textContent='تلفن عمومی: '+phone+' | '+address;
-
-let saveBtn=document.createElement('button');
-saveBtn.className='secondary';
-saveBtn.textContent='ثبت در مشتریان';
-
-saveBtn.onclick=()=>{
-if(phone==='ثبت نشده'){
-alert('شماره عمومی برای این فروشگاه در نقشه ثبت نشده است.');
-return;
-}
-if(data.some(x=>x.phone===phone)){
-alert('این شماره قبلاً ثبت شده است');
-return;
-}
-data.push({
-name:name,
-phone:phone,
-area:$('searchArea').selectedOptions[0].text,
-consent:false
-});
-save();
-alert('فروشگاه به فهرست مشتریان اضافه شد. برای پیامک تبلیغاتی باید رضایت دریافت شود.');
-};
-
-div.append(title,details,saveBtn);
-results.appendChild(div);
-
-});
-
-}catch(error){
-status.textContent='خطا در جستجو: '+error.message+' . لطفاً اتصال اینترنت را بررسی کنید.';
+ navigator.geolocation.getCurrentPosition(function(pos){
+  const lat=pos.coords.latitude;
+  const lng=pos.coords.longitude;
+  updateCenter(lat,lng);
+  map.setView(center,14);
+  document.getElementById('status').innerText='موقعیت شما انتخاب شد.';
+ },function(){
+  document.getElementById('status').innerText=
+  'دریافت موقعیت انجام نشد. اجازه دسترسی مکان را بررسی کن.';
+ });
 }
 
+// ---------------- جستجوی فروشگاه‌ها ----------------
+
+let searchResults=[];
+
+const overpassServers=[
+ 'https://overpass-api.de/api/interpreter',
+ 'https://overpass.kumi.systems/api/interpreter'
+];
+
+function categoryQuery(){
+ const c=document.getElementById('category').value;
+
+ if(c==='all'){
+  return `
+  node(around:RADIUS,LAT,LON)[shop];
+  way(around:RADIUS,LAT,LON)[shop];
+  relation(around:RADIUS,LAT,LON)[shop];
+  node(around:RADIUS,LAT,LON)[amenity=marketplace];
+  way(around:RADIUS,LAT,LON)[amenity=marketplace];
+  `;
+ }
+
+ if(c==='supermarket') return `
+ node(around:RADIUS,LAT,LON)[shop=supermarket];
+ way(around:RADIUS,LAT,LON)[shop=supermarket];
+ relation(around:RADIUS,LAT,LON)[shop=supermarket];
+ `;
+
+ if(c==='convenience') return `
+ node(around:RADIUS,LAT,LON)[shop=convenience];
+ way(around:RADIUS,LAT,LON)[shop=convenience];
+ relation(around:RADIUS,LAT,LON)[shop=convenience];
+ `;
+
+ if(c==='dairy') return `
+ node(around:RADIUS,LAT,LON)[shop=dairy];
+ way(around:RADIUS,LAT,LON)[shop=dairy];
+ relation(around:RADIUS,LAT,LON)[shop=dairy];
+ `;
+
+ if(c==='greengrocer') return `
+ node(around:RADIUS,LAT,LON)[shop=greengrocer];
+ way(around:RADIUS,LAT,LON)[shop=greengrocer];
+ relation(around:RADIUS,LAT,LON)[shop=greengrocer];
+ `;
+
+ if(c==='bakery') return `
+ node(around:RADIUS,LAT,LON)[shop=bakery];
+ way(around:RADIUS,LAT,LON)[shop=bakery];
+ relation(around:RADIUS,LAT,LON)[shop=bakery];
+ `;
+
+ if(c==='butcher') return `
+ node(around:RADIUS,LAT,LON)[shop=butcher];
+ way(around:RADIUS,LAT,LON)[shop=butcher];
+ relation(around:RADIUS,LAT,LON)[shop=butcher];
+ `;
+
+ return '';
 }
 
-$('smsArea').addEventListener('change',updateStats);
+async function searchShops(){
 
-updateStats();
+ const radius=Number(document.getElementById('radius').value);
+ const lat=center[0];
+ const lon=center[1];
 
-</script>
+ let query=categoryQuery()
+ .replaceAll('RADIUS',radius)
+ .replaceAll('LAT',lat)
+ .replaceAll('LON',lon);
 
-</body>
-</html>
+ const fullQuery='[out:json][
