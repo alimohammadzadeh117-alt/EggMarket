@@ -2,122 +2,36 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>EggMarket | جستجوی فروشگاه‌ها</title>
-
-<link rel="stylesheet"
-href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EggMarket</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;
- font-family:Tahoma,Arial;
- background:#f2f6f3;
- color:#26382d;
-}
-header{
- background:#176b45;
- color:white;
- padding:20px;
- text-align:center;
-}
-header h2{margin:0 0 8px}
-nav{
- display:flex;
- background:white;
- position:sticky;
- top:0;
- z-index:1000;
-}
-nav button{
- flex:1;
- padding:14px 4px;
- border:0;
- background:white;
- color:#176b45;
- font-weight:bold;
-}
-nav button.active{
- background:#dff1e6;
- border-bottom:3px solid #176b45;
-}
+body{margin:0;font-family:Tahoma,Arial;background:#f3f6f4;color:#24352b}
+header{background:#176b45;color:white;padding:18px;text-align:center}
+nav{display:flex;background:white;position:sticky;top:0;z-index:1000}
+nav button{flex:1;padding:13px 3px;border:0;background:white;color:#176b45;font-weight:bold;font-size:12px}
+nav button.active{background:#dff2e7;border-bottom:3px solid #176b45}
 .page{display:none;padding:12px}
 .page.active{display:block}
-.card{
- background:white;
- border-radius:12px;
- padding:15px;
- margin-bottom:13px;
- box-shadow:0 2px 8px #0001;
-}
-h3{color:#176b45;margin-top:0}
-label{
- display:block;
- margin:12px 0 6px;
- font-size:13px;
-}
-input,select,textarea{
- width:100%;
- padding:12px;
- border:1px solid #d5ded8;
- border-radius:8px;
- font-size:14px;
- background:white;
-}
-button.action{
- width:100%;
- padding:13px;
- border:0;
- border-radius:8px;
- background:#176b45;
- color:white;
- font-size:15px;
- font-weight:bold;
- margin-top:10px;
-}
-button.gray{background:#527565}
-button.red{background:#a83232}
-#map{
- height:350px;
- width:100%;
- border-radius:10px;
- margin-top:12px;
-}
-.small{
- font-size:12px;
- color:#65756b;
- line-height:2;
-}
-.result{
- border:1px solid #e0e9e2;
- border-radius:9px;
- padding:12px;
- margin-top:10px;
-}
-.result strong{color:#176b45}
-.badge{
- display:inline-block;
- padding:4px 8px;
- margin:4px 0;
- background:#e4f3e8;
- color:#176b45;
- border-radius:5px;
- font-size:11px;
-}
-.phone{
- direction:ltr;
- display:inline-block;
- font-weight:bold;
-}
-#status{
- background:#fff8df;
- padding:10px;
- border-radius:8px;
- margin-top:12px;
- font-size:12px;
- line-height:2;
-}
+.card{background:white;padding:14px;border-radius:12px;margin-bottom:12px;box-shadow:0 2px 8px #0001}
+h3{margin-top:0;color:#176b45}
+label{display:block;margin:12px 0 6px;font-size:13px}
+input,select,textarea{width:100%;padding:11px;border:1px solid #d5ded8;border-radius:8px;font-size:14px;background:white}
+button.action{width:100%;border:0;padding:12px;border-radius:9px;background:#176b45;color:white;font-size:14px;font-weight:bold;margin-top:10px}
+button.secondary{background:#527565}
+button.danger{background:#a83232}
+button.light{background:#e5f4e9;color:#176b45}
+#map{height:340px;border-radius:10px}
+.small{font-size:12px;color:#68776e;line-height:1.9}
+.result{border:1px solid #e1e9e3;padding:11px;border-radius:9px;margin-top:9px;background:white}
+.phone{direction:ltr;display:inline-block;font-weight:bold;color:#176b45}
+.badge{display:inline-block;padding:4px 7px;border-radius:6px;background:#e5f4e9;color:#176b45;font-size:11px;margin:3px}
+.row{display:flex;gap:7px}
+.row>*{flex:1}
+input[type=checkbox]{width:auto}
+#status{padding:10px;background:#fff8df;border-radius:8px;margin-top:10px;font-size:12px;line-height:1.8}
 </style>
 </head>
 
@@ -135,14 +49,9 @@ button.red{background:#a83232}
 </nav>
 
 <section id="mapPage" class="page active">
-
 <div class="card">
 <h3>جستجوی فروشگاه روی نقشه</h3>
-
-<div class="small">
-روی نقشه زوم کن و نقطه موردنظرت را انتخاب کن.
-سپس نوع فروشگاه و شعاع جستجو را مشخص کن.
-</div>
+<p class="small">روی نقشه نقطه موردنظرت را انتخاب کن و سپس جستجو را بزن.</p>
 
 <label>نوع فروشگاه</label>
 <select id="category">
@@ -165,22 +74,11 @@ button.red{background:#a83232}
 </select>
 
 <div id="map"></div>
+<div id="coordinates" class="small">نقطه انتخاب‌شده</div>
 
-<div id="coordinates" class="small">
-نقطه انتخاب‌شده: تهران
-</div>
-
-<button class="action" onclick="searchShops()">
-🔎 جستجوی فروشگاه‌ها
-</button>
-
-<button class="action gray" onclick="myLocation()">
-📍 موقعیت فعلی من
-</button>
-
-<div id="status">
-برای شروع، نقطه‌ای روی نقشه انتخاب کن.
-</div>
+<button class="action" onclick="searchShops()">🔎 جستجوی فروشگاه‌ها</button>
+<button class="action secondary" onclick="myLocation()">📍 موقعیت فعلی من</button>
+<div id="status">برای شروع نقطه‌ای روی نقشه انتخاب کن.</div>
 </div>
 
 <div class="card">
@@ -188,479 +86,497 @@ button.red{background:#a83232}
 <div id="count" class="small">هنوز جستجویی انجام نشده است.</div>
 <div id="results"></div>
 </div>
-
 </section>
 
 <section id="customersPage" class="page">
 
 <div class="card">
-<h3>ثبت مشتری</h3>
+<h3>ثبت مشتری جدید</h3>
 
-<label>نام فروشگاه</label>
-<input id="customerName" placeholder="نام فروشگاه">
+<label>نام فروشگاه یا مشتری</label>
+<input id="customerName" placeholder="نام مشتری">
 
 <label>شماره تماس</label>
-<input id="customerPhone" placeholder="شماره تماس">
+<input id="customerPhone" placeholder="شماره موبایل یا تلفن">
 
 <label>منطقه</label>
 <input id="customerArea" placeholder="مثلاً فردیس">
 
 <label>
-<input type="checkbox" id="customerConsent" style="width:auto">
+<input type="checkbox" id="customerConsent">
 رضایت دریافت پیامک تبلیغاتی ثبت شده است
 </label>
 
-<button class="action" onclick="addCustomer()">ثبت مشتری</button>
+<button class="action" onclick="addCustomer()">ثبت و ذخیره مشتری</button>
+</div>
+
+<div class="card">
+<h3>ورود گروهی شماره‌ها</h3>
+<p class="small">شماره‌ها را هرکدام در یک خط وارد کن. می‌توانی شماره‌ها را با نام و منطقه هم وارد کنی.</p>
+
+<textarea id="bulkInput" rows="7" placeholder="09123456789
+09121234567
+09351234567"></textarea>
+
+<p class="small">برای شماره‌های بدون نام، عنوان «مشتری وارداتی» ثبت می‌شود. رضایت تبلیغاتی به‌صورت پیش‌فرض ثبت‌نشده خواهد بود.</p>
+
+<button class="action" onclick="bulkImport()">📥 ثبت گروهی شماره‌ها</button>
+<div id="bulkStatus" class="small"></div>
+</div>
+
+<div class="card">
+<h3>پشتیبان‌گیری و بازیابی</h3>
+<button class="action secondary" onclick="backupData()">⬇️ دانلود فایل پشتیبان</button>
+
+<label>بازیابی فایل پشتیبان</label>
+<input type="file" id="restoreFile" accept=".json">
+<button class="action secondary" onclick="restoreData()">بازیابی اطلاعات</button>
+<p class="small">فایل پشتیبان را در جای امن نگه دار.</p>
 </div>
 
 <div class="card">
 <h3>فهرست مشتریان</h3>
+<div id="customerCount" class="small"></div>
+
+<input id="customerSearch" placeholder="جستجوی نام یا شماره..." oninput="renderCustomers()">
+
+<div class="row">
+<button class="action light" onclick="selectAllCustomers()">انتخاب همه</button>
+<button class="action light" onclick="clearSelection()">لغو انتخاب</button>
+</div>
+
 <div id="customerList"></div>
 </div>
 
 </section>
 
 <section id="smsPage" class="page">
-
 <div class="card">
-<h3>آماده‌سازی پیامک</h3>
+<h3>آماده‌سازی پیامک گروهی</h3>
 
 <label>متن پیامک</label>
-<textarea id="smsText" rows="5"
-placeholder="متن پیام تبلیغاتی را بنویس"></textarea>
+<textarea id="smsText" rows="5" placeholder="متن پیام تبلیغاتی خود را بنویسید"></textarea>
 
 <div id="eligibleCount" class="small"></div>
 
-<button class="action" onclick="prepareSMS()">
-آماده‌سازی پیامک
-</button>
+<button class="action" onclick="prepareSMS()">آماده‌سازی پیامک</button>
+<button class="action secondary" onclick="copyPhones()">کپی شماره‌های انتخاب‌شده</button>
 
-<div class="small">
-ارسال پیامک انبوه واقعی نیازمند اتصال به پنل پیامکی است.
-فقط به افرادی پیام تبلیغاتی ارسال کن که رضایت معتبر داده‌اند.
+<div id="smsStatus" class="small"></div>
+<p class="small">ارسال واقعی پیامک انبوه به اتصال پنل پیامکی نیاز دارد.</p>
 </div>
-</div>
-
 </section>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
 <script>
+// ذخیره مشتریان فقط در حافظه مرورگر همین اپ
+const DB_KEY='eggMarketCustomersV2';
+let customers=[];
 
-let center=[35.75,51.25];
-let searchResults=[];
-
-const map=L.map('map').setView(center,10);
-
-L.tileLayer(
- 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
- {
-  maxZoom:19,
-  attribution:'© OpenStreetMap'
- }
-).addTo(map);
-
-let marker=L.marker(center,{draggable:true}).addTo(map);
-
-let circle=L.circle(center,{
- radius:1000,
- color:'#176b45',
- fillOpacity:0.08
-}).addTo(map);
-
-function updateCenter(lat,lng){
- center=[lat,lng];
- marker.setLatLng(center);
- circle.setLatLng(center);
-
- document.getElementById('coordinates').innerText=
- 'نقطه انتخاب‌شده: '+lat.toFixed(5)+' , '+lng.toFixed(5);
+try{
+customers=JSON.parse(localStorage.getItem(DB_KEY)||'[]');
+}catch(e){
+customers=[];
 }
-
-map.on('click',function(e){
- updateCenter(e.latlng.lat,e.latlng.lng);
-});
-
-marker.on('dragend',function(e){
- let p=e.target.getLatLng();
- updateCenter(p.lat,p.lng);
-});
-
-document.getElementById('radius').onchange=function(){
- circle.setRadius(Number(this.value));
-};
-
-function myLocation(){
-
- if(!navigator.geolocation){
-  alert('مرورگر موقعیت مکانی را پشتیبانی نمی‌کند.');
-  return;
- }
-
- document.getElementById('status').innerText=
- 'در حال دریافت موقعیت مکانی...';
-
- navigator.geolocation.getCurrentPosition(function(pos){
-
-  updateCenter(pos.coords.latitude,pos.coords.longitude);
-  map.setView(center,14);
-
-  document.getElementById('status').innerText=
-  'موقعیت شما انتخاب شد.';
-
- },function(){
-
-  document.getElementById('status').innerText=
-  'دریافت موقعیت ناموفق بود. اجازه مکان را بررسی کن.';
-
- });
-}
-
-function getQuery(){
-
- let r=Number(document.getElementById('radius').value);
- let lat=center[0];
- let lon=center[1];
- let c=document.getElementById('category').value;
-
- let tags={
-  all:'["shop"]',
-  supermarket:'["shop"="supermarket"]',
-  convenience:'["shop"="convenience"]',
-  dairy:'["shop"="dairy"]',
-  greengrocer:'["shop"="greengrocer"]',
-  bakery:'["shop"="bakery"]',
-  butcher:'["shop"="butcher"]'
- };
-
- let tag=tags[c];
-
- let query=
- '[out:json][timeout:40];('+
- 'node(around:'+r+','+lat+','+lon+')'+tag+';'+
- 'way(around:'+r+','+lat+','+lon+')'+tag+';'+
- 'relation(around:'+r+','+lat+','+lon+')'+tag+';'+
- ');out center tags;';
-
- return query;
-}
-
-async function searchShops(){
-
- let status=document.getElementById('status');
- let results=document.getElementById('results');
-
- status.innerText='در حال جستجو... لطفاً صبر کن.';
- results.innerHTML='';
- document.getElementById('count').innerText='در حال جستجو...';
-
- let servers=[
-  'https://overpass-api.de/api/interpreter',
-  'https://overpass.kumi.systems/api/interpreter'
- ];
-
- let data=null;
-
- for(let server of servers){
-
-  try{
-
-   let response=await fetch(server,{
-    method:'POST',
-    headers:{
-     'Content-Type':'application/x-www-form-urlencoded'
-    },
-    body:'data='+encodeURIComponent(getQuery())
-   });
-
-   if(!response.ok) throw new Error('Server error');
-
-   data=await response.json();
-   break;
-
-  }catch(error){
-   console.log(error);
-  }
-
- }
-
- if(!data){
-
-  status.innerText=
-  'اتصال به سرویس جستجو برقرار نشد. کمی بعد دوباره امتحان کن.';
-
-  document.getElementById('count').innerText='جستجو ناموفق بود.';
-  return;
- }
-
- searchResults=data.elements || [];
- displayResults();
-
- status.innerText='جستجو تمام شد. اطلاعات از OpenStreetMap دریافت شده‌اند.';
-
-}
-
-function displayResults(){
-
- let box=document.getElementById('results');
- box.innerHTML='';
-
- document.getElementById('count').innerText=
- searchResults.length+' فروشگاه پیدا شد.';
-
- if(searchResults.length===0){
-  box.innerText='در این محدوده فروشگاهی پیدا نشد.';
-  return;
- }
-
- searchResults.forEach(function(item){
-
-  let tags=item.tags || {};
-
-  let name=tags.name || tags['name:fa'] || 'فروشگاه بدون نام';
-
-  let mobile=tags['contact:mobile'] || tags.mobile || '';
-  let phone=tags['contact:phone'] || tags.phone || '';
-
-  let lat=item.lat || (item.center && item.center.lat);
-  let lon=item.lon || (item.center && item.center.lon);
-
-  let address=[
-   tags['addr:street'],
-   tags['addr:suburb']
-  ].filter(Boolean).join('، ');
-
-  let div=document.createElement('div');
-  div.className='result';
-
-  let title=document.createElement('strong');
-  title.innerText=name;
-  div.appendChild(title);
-
-  let category=document.createElement('div');
-  category.innerHTML='<span class="badge">فروشگاه</span>';
-  div.appendChild(category);
-
-  let contact=document.createElement('div');
-
-  if(mobile){
-   contact.innerHTML='موبایل: <span class="phone"></span>';
-   contact.querySelector('.phone').innerText=mobile;
-   div.appendChild(contact);
-  }else{
-   let p=document.createElement('div');
-   p.className='small';
-   p.innerText='موبایل عمومی ثبت نشده است.';
-   div.appendChild(p);
-  }
-
-  if(phone){
-   let p=document.createElement('div');
-   p.innerHTML='تلفن ثابت: <span class="phone"></span>';
-   p.querySelector('.phone').innerText=phone;
-   div.appendChild(p);
-  }
-
-  if(address){
-   let p=document.createElement('div');
-   p.className='small';
-   p.innerText='آدرس: '+address;
-   div.appendChild(p);
-  }
-
-  let source=document.createElement('div');
-  source.className='small';
-  source.innerText='منبع: OpenStreetMap';
-  div.appendChild(source);
-
-  if(lat && lon){
-
-   let link=document.createElement('a');
-   link.href='https://www.openstreetmap.org/?mlat='+lat+'&mlon='+lon;
-   link.target='_blank';
-   link.innerText='نمایش روی نقشه';
-   link.style.display='block';
-   link.style.marginTop='8px';
-   div.appendChild(link);
-
-  }
-
-  if(mobile || phone){
-
-   let btn=document.createElement('button');
-   btn.className='action gray';
-   btn.innerText='افزودن به مشتریان';
-
-   btn.onclick=function(){
-    addSearchCustomer(name,mobile || phone,address);
-   };
-
-   div.appendChild(btn);
-
-  }
-
-  box.appendChild(div);
-
- });
-
-}
-
-// مشتریان
-
-let customers=JSON.parse(
- localStorage.getItem('eggCustomers') || '[]'
-);
 
 function saveCustomers(){
- localStorage.setItem('eggCustomers',JSON.stringify(customers));
+localStorage.setItem(DB_KEY,JSON.stringify(customers));
+renderCustomers();
+updateSMSCount();
+}
+
+function showPage(id,btn){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+btn.classList.add('active');
+if(id==='mapPage')setTimeout(()=>map.invalidateSize(),200);
+}
+
+function normalizePhone(phone){
+let p=String(phone||'').replace(/[^\d+]/g,'');
+if(p.startsWith('+98'))p='0'+p.slice(3);
+if(p.startsWith('0098'))p='0'+p.slice(4);
+if(p.length===10&&p.startsWith('9'))p='0'+p;
+return p;
+}
+
+function existsPhone(phone){
+return customers.some(c=>normalizePhone(c.phone)===normalizePhone(phone));
 }
 
 function addCustomer(){
+const name=document.getElementById('customerName').value.trim()||'مشتری بدون نام';
+const phone=normalizePhone(document.getElementById('customerPhone').value);
+const area=document.getElementById('customerArea').value.trim();
+const consent=document.getElementById('customerConsent').checked;
 
- let name=document.getElementById('customerName').value.trim();
- let phone=document.getElementById('customerPhone').value.trim();
- let area=document.getElementById('customerArea').value.trim();
- let consent=document.getElementById('customerConsent').checked;
+if(!phone){alert('شماره تماس را وارد کن.');return;}
+if(existsPhone(phone)){alert('این شماره قبلاً ثبت شده است.');return;}
 
- if(!name || !phone){
-  alert('نام و شماره تماس را وارد کن.');
-  return;
- }
+customers.push({
+id:Date.now()+Math.random(),
+name,phone,area,consent,selected:false,
+source:'ثبت دستی',
+createdAt:new Date().toISOString()
+});
 
- customers.push({name,phone,area,consent});
-
- saveCustomers();
- renderCustomers();
-
- alert('مشتری ثبت شد.');
-
- document.getElementById('customerName').value='';
- document.getElementById('customerPhone').value='';
- document.getElementById('customerArea').value='';
- document.getElementById('customerConsent').checked=false;
-
+saveCustomers();
+document.getElementById('customerName').value='';
+document.getElementById('customerPhone').value='';
+document.getElementById('customerArea').value='';
+document.getElementById('customerConsent').checked=false;
+alert('مشتری ذخیره شد.');
 }
 
-function addSearchCustomer(name,phone,address){
+function bulkImport(){
+const raw=document.getElementById('bulkInput').value.trim();
+if(!raw){alert('شماره‌ها را وارد کن.');return;}
 
- if(customers.some(c=>c.phone===phone)){
-  alert('این شماره قبلاً ثبت شده است.');
-  return;
- }
+const lines=raw.split(/\n/);
+let added=0,duplicate=0,invalid=0;
 
- customers.push({
-  name:name,
-  phone:phone,
-  area:address,
-  consent:false
- });
+lines.forEach(line=>{
+const parts=line.split(/[,\t;|]/).map(x=>x.trim()).filter(Boolean);
+let phonePart=parts.find(x=>/[0-9۰-۹]/.test(x));
+if(!phonePart){invalid++;return;}
 
- saveCustomers();
- renderCustomers();
+let phone=normalizePhone(phonePart.replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)));
+if(phone.length<10){invalid++;return;}
 
- alert('مشتری اضافه شد. رضایت پیامک ثبت نشده است.');
+if(existsPhone(phone)){duplicate++;return;}
 
+let name=parts.length>1?parts.find(x=>x!==phonePart&& !/[0-9۰-۹]{7,}/.test(x)):'مشتری وارداتی';
+if(!name)name='مشتری وارداتی';
+
+customers.push({
+id:Date.now()+Math.random(),
+name,phone,area:'',
+consent:false,selected:false,
+source:'ورود گروهی',
+createdAt:new Date().toISOString()
+});
+added++;
+});
+
+saveCustomers();
+document.getElementById('bulkInput').value='';
+document.getElementById('bulkStatus').innerText=
+'ثبت شد: '+added+' | تکراری: '+duplicate+' | نامعتبر: '+invalid;
 }
 
 function renderCustomers(){
+const box=document.getElementById('customerList');
+const q=(document.getElementById('customerSearch')?.value||'').trim().toLowerCase();
+box.innerHTML='';
 
- let box=document.getElementById('customerList');
- box.innerHTML='';
+const filtered=customers.filter(c=>
+(c.name||'').toLowerCase().includes(q)||
+(c.phone||'').includes(q)||
+(c.area||'').toLowerCase().includes(q)
+);
 
- customers.forEach(function(c,index){
+document.getElementById('customerCount').innerText='تعداد کل مشتریان: '+customers.length;
 
-  let div=document.createElement('div');
-  div.className='result';
+filtered.forEach(c=>{
+const div=document.createElement('div');
+div.className='result';
 
-  let title=document.createElement('strong');
-  title.innerText=c.name;
-  div.appendChild(title);
+const title=document.createElement('strong');
+title.textContent=c.name;
 
-  let phone=document.createElement('div');
-  phone.innerText=c.phone;
-  div.appendChild(phone);
+const phone=document.createElement('div');
+phone.className='phone';
+phone.textContent=c.phone;
 
-  let area=document.createElement('div');
-  area.className='small';
-  area.innerText=c.area || '';
-  div.appendChild(area);
+const area=document.createElement('div');
+area.className='small';
+area.textContent=c.area||'منطقه ثبت نشده';
 
-  let consent=document.createElement('div');
-  consent.className='badge';
-  consent.innerText=c.consent?'دارای رضایت پیامک':'بدون رضایت پیامک';
-  div.appendChild(consent);
+const consent=document.createElement('label');
+const check=document.createElement('input');
+check.type='checkbox';
+check.checked=!!c.consent;
+check.onchange=()=>{
+c.consent=check.checked;
+saveCustomers();
+};
+consent.append(check,document.createTextNode(' مجاز به دریافت پیامک تبلیغاتی'));
 
-  let btn=document.createElement('button');
-  btn.className='action red';
-  btn.innerText='حذف مشتری';
+const select=document.createElement('label');
+const sel=document.createElement('input');
+sel.type='checkbox';
+sel.checked=!!c.selected;
+sel.onchange=()=>{
+c.selected=sel.checked;
+saveCustomers();
+};
+select.append(sel,document.createTextNode(' انتخاب برای پیامک'));
 
-  btn.onclick=function(){
+const edit=document.createElement('button');
+edit.className='action secondary';
+edit.textContent='ویرایش';
+edit.onclick=()=>editCustomer(c.id);
 
-   if(confirm('مشتری حذف شود؟')){
-    customers.splice(index,1);
-    saveCustomers();
-    renderCustomers();
-   }
+const del=document.createElement('button');
+del.className='action danger';
+del.textContent='حذف مشتری';
+del.onclick=()=>deleteCustomer(c.id);
 
-  };
+div.append(title,phone,area,consent,select,edit,del);
+box.appendChild(div);
+});
+}
 
-  div.appendChild(btn);
-  box.appendChild(div);
+function editCustomer(id){
+const c=customers.find(x=>x.id===id);
+if(!c)return;
 
- });
+const name=prompt('نام مشتری:',c.name);
+if(name===null)return;
+const phone=prompt('شماره تماس:',c.phone);
+if(phone===null)return;
+const area=prompt('منطقه:',c.area||'');
+if(area===null)return;
 
- document.getElementById('eligibleCount').innerText=
- customers.filter(c=>c.consent).length+
- ' مشتری دارای رضایت پیامک';
+const newPhone=normalizePhone(phone);
+if(customers.some(x=>x.id!==id&&normalizePhone(x.phone)===newPhone)){
+alert('این شماره برای مشتری دیگری ثبت شده است.');
+return;
+}
 
+c.name=name.trim()||'مشتری بدون نام';
+c.phone=newPhone;
+c.area=area.trim();
+saveCustomers();
+}
+
+function deleteCustomer(id){
+if(!confirm('این مشتری حذف شود؟'))return;
+customers=customers.filter(c=>c.id!==id);
+saveCustomers();
+}
+
+function selectAllCustomers(){
+customers.forEach(c=>c.selected=true);
+saveCustomers();
+}
+
+function clearSelection(){
+customers.forEach(c=>c.selected=false);
+saveCustomers();
+}
+
+function updateSMSCount(){
+const eligible=customers.filter(c=>c.selected&&c.consent).length;
+const selected=customers.filter(c=>c.selected).length;
+const el=document.getElementById('eligibleCount');
+if(el)el.innerText='انتخاب‌شده: '+selected+' | واجد شرایط پیامک: '+eligible;
 }
 
 function prepareSMS(){
+const text=document.getElementById('smsText').value.trim();
+const list=customers.filter(c=>c.selected&&c.consent);
 
- let message=document.getElementById('smsText').value.trim();
+if(!text){alert('متن پیامک را بنویس.');return;}
+if(!list.length){alert('مشتری واجد شرایط انتخاب نشده است.');return;}
 
- let eligible=customers.filter(c=>c.consent);
-
- if(!message){
-  alert('متن پیامک را وارد کن.');
-  return;
- }
-
- if(eligible.length===0){
-  alert('مشتری دارای رضایت پیامک وجود ندارد.');
-  return;
- }
-
- alert(
-  'تعداد مشتریان دارای رضایت: '+eligible.length+
-  '\nارسال واقعی نیازمند اتصال به پنل پیامکی است.'
- );
-
+document.getElementById('smsStatus').innerText=
+'پیام برای '+list.length+' شماره آماده شد. برای ارسال واقعی باید پنل پیامکی متصل شود.';
 }
 
-function showPage(id,button){
+function copyPhones(){
+const list=customers.filter(c=>c.selected&&c.consent).map(c=>c.phone);
+if(!list.length){alert('شماره واجد شرایط انتخاب نشده است.');return;}
+navigator.clipboard.writeText(list.join('\n'))
+.then(()=>alert('شماره‌ها کپی شدند.'))
+.catch(()=>alert('کپی خودکار انجام نشد.'));
+}
 
- document.querySelectorAll('.page').forEach(p=>{
-  p.classList.remove('active');
- });
+function backupData(){
+const blob=new Blob([JSON.stringify(customers,null,2)],{type:'application/json'});
+const url=URL.createObjectURL(blob);
+const a=document.createElement('a');
+a.href=url;
+a.download='EggMarket-backup.json';
+a.click();
+URL.revokeObjectURL(url);
+}
 
- document.querySelectorAll('nav button').forEach(b=>{
-  b.classList.remove('active');
- });
+function restoreData(){
+const file=document.getElementById('restoreFile').files[0];
+if(!file){alert('ابتدا فایل پشتیبان را انتخاب کن.');return;}
+const reader=new FileReader();
 
- document.getElementById(id).classList.add('active');
- button.classList.add('active');
+reader.onload=()=>{
+try{
+const imported=JSON.parse(reader.result);
+if(!Array.isArray(imported))throw new Error();
 
- if(id==='mapPage'){
-  setTimeout(function(){
-   map.invalidateSize();
-  },300);
- }
+if(!confirm('اطلاعات فعلی با اطلاعات فایل پشتیبان جایگزین شود؟'))return;
 
+customers=imported;
+saveCustomers();
+alert('اطلاعات بازیابی شد.');
+}catch(e){
+alert('فایل پشتیبان معتبر نیست.');
+}
+};
+reader.readAsText(file);
+}
+
+// نقشه
+let center=[35.75,51.25];
+const map=L.map('map').setView(center,10);
+
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{
+maxZoom:19,
+attribution:'© OpenStreetMap'
+}).addTo(map);
+
+let marker=L.marker(center,{draggable:true}).addTo(map);
+let circle=L.circle(center,{radius:1000,color:'#176b45',fillOpacity:.08}).addTo(map);
+
+function updateCenter(lat,lng){
+center=[lat,lng];
+marker.setLatLng(center);
+circle.setLatLng(center);
+circle.setRadius(Number(document.getElementById('radius').value));
+document.getElementById('coordinates').innerText=
+'نقطه انتخاب‌شده: '+lat.toFixed(5)+' , '+lng.toFixed(5);
+}
+
+map.on('click',e=>updateCenter(e.latlng.lat,e.latlng.lng));
+marker.on('dragend',e=>{
+const p=e.target.getLatLng();
+updateCenter(p.lat,p.lng);
+});
+
+document.getElementById('radius').addEventListener('change',function(){
+circle.setRadius(Number(this.value));
+});
+
+function myLocation(){
+if(!navigator.geolocation){alert('موقعیت مکانی پشتیبانی نمی‌شود.');return;}
+document.getElementById('status').innerText='در حال دریافت موقعیت...';
+
+navigator.geolocation.getCurrentPosition(pos=>{
+updateCenter(pos.coords.latitude,pos.coords.longitude);
+map.setView(center,14);
+document.getElementById('status').innerText='موقعیت شما انتخاب شد.';
+},()=>{
+document.getElementById('status').innerText='دریافت موقعیت انجام نشد.';
+});
+}
+
+// جستجوی موقت
+let searchResults=[];
+let resultMarkers=[];
+
+function categoryQuery(){
+const c=document.getElementById('category').value;
+const tags={
+all:'[shop]',
+supermarket:'[shop=supermarket]',
+convenience:'[shop=convenience]',
+dairy:'[shop=dairy]',
+greengrocer:'[shop=greengrocer]',
+bakery:'[shop=bakery]',
+butcher:'[shop=butcher]'
+};
+return tags[c]||'[shop]';
+}
+
+async function searchShops(){
+searchResults=[];
+document.getElementById('results').innerHTML='';
+resultMarkers.forEach(m=>map.removeLayer(m));
+resultMarkers=[];
+
+const radius=Number(document.getElementById('radius').value);
+const lat=center[0],lon=center[1];
+const tag=categoryQuery();
+
+const query=`[out:json][timeout:25];(node(around:${radius},${lat},${lon})${tag};way(around:${radius},${lat},${lon})${tag};relation(around:${radius},${lat},${lon})${tag};);out center tags;`;
+
+document.getElementById('status').innerText='در حال جستجوی فروشگاه‌ها...';
+
+try{
+const response=await fetch('https://overpass-api.de/api/interpreter',{
+method:'POST',
+body:query
+});
+
+if(!response.ok)throw new Error();
+
+const data=await response.json();
+searchResults=data.elements||[];
+showResults();
+document.getElementById('status').innerText='جستجو تمام شد.';
+}catch(e){
+document.getElementById('status').innerText='ارتباط با منبع اطلاعات برقرار نشد. دوباره تلاش کن.';
+}
+}
+
+function showResults(){
+const box=document.getElementById('results');
+box.innerHTML='';
+document.getElementById('count').innerText='تعداد نتایج: '+searchResults.length;
+
+searchResults.forEach((item,index)=>{
+const t=item.tags||{};
+const lat=item.lat??item.center?.lat;
+const lon=item.lon??item.center?.lon;
+const name=t.name||'فروشگاه بدون نام';
+const phone=t.phone||t['contact:phone']||'';
+const address=t['addr:street']||t['addr:full']||'آدرس ثبت نشده';
+
+const div=document.createElement('div');
+div.className='result';
+
+const title=document.createElement('strong');
+title.textContent=name;
+
+const phoneDiv=document.createElement('div');
+phoneDiv.className='phone';
+phoneDiv.textContent=phone||'شماره تماس ثبت نشده';
+
+const addressDiv=document.createElement('div');
+addressDiv.className='small';
+addressDiv.textContent=address;
+
+const add=document.createElement('button');
+add.className='action';
+add.textContent='افزودن به مشتریان';
+add.onclick=()=>{
+if(!phone){alert('برای این فروشگاه شماره ثبت نشده است.');return;}
+const p=normalizePhone(phone);
+if(existsPhone(p)){alert('این شماره قبلاً ثبت شده است.');return;}
+customers.push({
+id:Date.now()+Math.random(),
+name,phone:p,area:address,
+consent:false,selected:false,
+source:'جستجوی نقشه',
+createdAt:new Date().toISOString()
+});
+saveCustomers();
+alert('به فهرست مشتریان اضافه شد.');
+};
+
+div.append(title,phoneDiv,addressDiv,add);
+box.appendChild(div);
+
+if(lat&&lon){
+const m=L.marker([lat,lon]).addTo(map);
+m.bindPopup(name);
+resultMarkers.push(m);
+}
+});
 }
 
 renderCustomers();
-
+updateSMSCount();
 </script>
 
 </body>
