@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#123c30">
+<title>EggMarket</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;
+font-family:Tahoma,Arial;
+background:#f1f5f2;
+color:#18352b;
+}
+header{
+background:#123c30;
+color:white;
+padding:25px 18px;
+border-radius:0 0 25px 25px;
+}
+header h1{margin:0 0 8px;font-size:25px}
+header p{margin:0;color:#c9e4d5;font-size:13px}
+.container{padding:16px;max-width:600px;margin:auto}
+.stats{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:12px;
+margin-top:16px;
+}
+.stat,.card{
+background:white;
+padding:17px;
+border-radius:15px;
+box-shadow:0 3px 12px #0000000b;
+}
+.stat strong{display:block;font-size:24px;color:#16804d}
+.stat span{font-size:12px;color:#777}
+.card{margin-top:16px}
+h3{margin-top:0}
+input,select,textarea{
+width:100%;
+padding:13px;
+border:1px solid #d8e2dc;
+border-radius:10px;
+margin:7px 0 12px;
+font-family:inherit;
+font-size:14px;
+background:white;
+}
+textarea{min-height:100px;resize:vertical}
+button{
+border:0;
+border-radius:10px;
+padding:13px;
+font-family:inherit;
+font-size:14px;
+cursor:pointer;
+}
+.primary{background:#16804d;color:white;width:100%}
+.secondary{background:#e5f3e9;color:#176b40}
+.danger{background:#ffe9e9;color:#b52d2d}
+.customer{
+border:1px solid #e5ece7;
+padding:12px;
+border-radius:12px;
+margin-top:10px;
+font-size:13px;
+}
+.customer b{font-size:15px}
+.customer small{display:block;color:#777;margin-top:6px}
+.actions{display:flex;gap:8px;margin-top:10px}
+.actions button{flex:1}
+.note{font-size:12px;color:#777;line-height:2}
+nav{
+position:sticky;
+bottom:0;
+background:white;
+display:flex;
+justify-content:space-around;
+padding:12px 4px;
+box-shadow:0 -3px 15px #00000012;
+}
+nav button{background:white;color:#16804d;font-size:12px}
+.hidden{display:none}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>🥚 EggMarket</h1>
+<p>سامانه مدیریت مشتریان و بازاریابی تخم‌مرغ</p>
+</header>
+
+<div class="container">
+
+<div class="stats">
+<div class="stat">
+<strong id="total">۰</strong>
+<span>تعداد مشتریان</span>
+</div>
+<div class="stat">
+<strong id="areas">۰</strong>
+<span>مناطق فعال</span>
+</div>
+</div>
+
+<section id="home">
+<div class="card">
+<h3>👋 خوش آمدید</h3>
+<p>مدیریت مشتریان پخش تخم‌مرغ در یک برنامه ساده.</p>
+<p class="note">از قسمت ثبت مشتری، اطلاعات فروشگاه‌ها را وارد کنید.</p>
+</div>
+</section>
+
+<section id="add" class="hidden">
+<div class="card">
+<h3>➕ ثبت مشتری جدید</h3>
+
+<label>نام فروشگاه یا مشتری</label>
+<input id="name" placeholder="مثلاً سوپرمارکت بهار">
+
+<label>شماره موبایل</label>
+<input id="phone" type="tel" inputmode="tel" placeholder="09xxxxxxxxx">
+
+<label>منطقه</label>
+<select id="area">
+<option value="فردیس">فردیس</option>
+<option value="شهرک سپاه">شهرک سپاه</option>
+<option value="شهرک ناز">شهرک ناز</option>
+<option value="اندیشه فاز ۱">اندیشه فاز ۱</option>
+<option value="اندیشه فاز ۲">اندیشه فاز ۲</option>
+<option value="اندیشه فاز ۳">اندیشه فاز ۳</option>
+<option value="اندیشه فاز ۴">اندیشه فاز ۴</option>
+<option value="اندیشه فاز ۵">اندیشه فاز ۵</option>
+</select>
+
+<label>
+<input id="consent" type="checkbox" style="width:auto">
+مشتری برای دریافت پیامک تبلیغاتی رضایت داده است.
+</label>
+
+<button class="primary" onclick="addCustomer()">ثبت مشتری</button>
+</div>
+</section>
+
+<section id="list" class="hidden">
+<div class="card">
+<h3>👥 فهرست مشتریان</h3>
+<input id="search" placeholder="جستجوی نام یا شماره..." oninput="showCustomers()">
+
+<select id="filter" onchange="showCustomers()">
+<option value="">همه مناطق</option>
+<option>فردیس</option>
+<option>شهرک سپاه</option>
+<option>شهرک ناز</option>
+<option>اندیشه فاز ۱</option>
+<option>اندیشه فاز ۲</option>
+<option>اندیشه فاز ۳</option>
+<option>اندیشه فاز ۴</option>
+<option>اندیشه فاز ۵</option>
+</select>
+
+<div id="customers"></div>
+<button class="secondary" style="width:100%;margin-top:15px" onclick="exportCSV()">دانلود فایل مشتریان</button>
+</div>
+</section>
+
+<section id="sms" class="hidden">
+<div class="card">
+<h3>📩 آماده‌سازی پیامک تبلیغاتی</h3>
+
+<label>انتخاب منطقه</label>
+<select id="smsArea">
+<option value="">همه مناطق</option>
+<option>فردیس</option>
+<option>شهرک سپاه</option>
+<option>شهرک ناز</option>
+<option>اندیشه فاز ۱</option>
+<option>اندیشه فاز ۲</option>
+<option>اندیشه فاز ۳</option>
+<option>اندیشه فاز ۴</option>
+<option>اندیشه فاز ۵</option>
+</select>
+
+<label>متن پیامک</label>
+<textarea id="message" placeholder="متن پیام تبلیغاتی خود را بنویسید..."></textarea>
+
+<p class="note">تعداد مشتریان واجد شرایط:</p>
+<strong id="smsCount">۰</strong>
+
+<button class="primary" onclick="copySMS()">کپی متن پیامک</button>
+
+<p class="note">
+ارسال واقعی پیامک نیازمند اتصال به پنل پیامکی است.
+فقط به افرادی پیام بفرستید که رضایت داده‌اند.
+</p>
+</div>
+</section>
+
+</div>
+
+<nav>
+<button onclick="showPage('home')">🏠 خانه</button>
+<button onclick="showPage('add')">➕ مشتری</button>
+<button onclick="showPage('list')">👥 مشتریان</button>
+<button onclick="showPage('sms')">📩 پیامک</button>
+</nav>
+
+<script>
+let data=JSON.parse(localStorage.getItem('eggCustomers')||'[]');
+
+function save(){
+localStorage.setItem('eggCustomers',JSON.stringify(data));
+updateStats();
+}
+
+function updateStats(){
+document.getElementById('total').innerText=data.length;
+document.getElementById('areas').innerText=
+new Set(data.map(x=>x.area)).size;
+document.getElementById('smsCount').innerText=
+data.filter(x=>x.consent && (!smsArea.value || x.area===smsArea.value)).length;
+}
+
+function showPage(page){
+['home','add','list','sms'].forEach(id=>{
+document.getElementById(id).classList.toggle('hidden',id!==page);
+});
+if(page==='list')showCustomers();
+updateStats();
+}
+
+function addCustomer(){
+let name=document.getElementById('name').value.trim();
+let phone=document.getElementById('phone').value.trim();
+let area=document.getElementById('area').value;
+let consent=document.getElementById('consent').checked;
+
+if(!name || !/^09\d{9}$/.test(phone)){
+alert('نام و شماره موبایل معتبر وارد کنید.');
+return;
+}
+if(data.some(x=>x.phone===phone)){
+alert('این شماره قبلاً ثبت شده است.');
+return;
+}
+data.push({name,phone,area,consent});
+save();
+
+document.getElementById('name').value='';
+document.getElementById('phone').value='';
+document.getElementById('consent').checked=false;
+
+alert('مشتری با موفقیت ثبت شد.');
+showPage('list');
+}
+
+function showCustomers(){
+let search=document.getElementById('search').value.toLowerCase();
+let filter=document.getElementById('filter').value;
+let box=document.getElementById('customers');
+
+box.innerHTML='';
+
+data.filter(x=>
+(x.name.toLowerCase().includes(search)||x.phone.includes(search)) &&
+(!filter||x.area===filter)
+).forEach(x=>{
+let div=document.createElement('div');
+div.className='customer';
+
+let title=document.createElement('b');
+title.textContent=x.name;
+
+let details=document.createElement('small');
+details.textContent=x.phone+' | '+x.area;
+
+let permission=document.createElement('small');
+permission.textContent=x.consent?'رضایت پیامک: دارد':'رضایت پیامک: ندارد';
+
+let del=document.createElement('button');
+del.className='danger';
+del.textContent='حذف مشتری';
+del.onclick=()=>{
+if(confirm('مشتری حذف شود؟')){
+data=data.filter(y=>y.phone!==x.phone);
+save();
+showCustomers();
+}
+};
+
+div.append(title,details,permission,del);
+box.appendChild(div);
+});
+updateStats();
+}
+
+function copySMS(){
+let area=document.getElementById('smsArea').value;
+let count=data.filter(x=>x.consent && (!area||x.area===area)).length;
+
+if(!count){
+alert('مشتری دارای رضایت پیامک در این منطقه ثبت نشده است.');
+return;
+}
+
+let message=document.getElementById('message').value;
+if(!message.trim()){
+alert('ابتدا متن پیامک را بنویسید.');
+return;
+}
+
+navigator.clipboard.writeText(message)
+.then(()=>alert('متن پیامک کپی شد.'))
+.catch(()=>alert('امکان کپی خودکار وجود ندارد.'));
+}
+
+function exportCSV(){
+let rows=[['نام','موبایل','منطقه','رضایت پیامک']];
+data.forEach(x=>rows.push([x.name,x.phone,x.area,x.consent?'بله':'خیر']));
+
+let csv='\uFEFF'+rows.map(r=>r.join(',')).join('\n');
+let blob=new Blob([csv],{type:'text/csv;charset=utf-8'});
+let url=URL.createObjectURL(blob);
+let a=document.createElement('a');
+a.href=url;
+a.download='EggMarket-Customers.csv';
+a.click();
+URL.revokeObjectURL(url);
+}
+
+document.getElementById('smsArea').addEventListener('change',updateStats);
+
+updateStats();
+</script>
+
+</body>
+</html>
